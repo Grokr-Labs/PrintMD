@@ -1,0 +1,50 @@
+# PrintMD placement registry (schema v1).
+# One entry per source target in Package.swift, plus one for Tests/. Root files and CI
+# configuration belong to the project.
+schema_version = 1
+
+[project]
+key = "printmd"
+maturity = "development"
+
+[project.stall_hours]
+investigate = 48
+planning = 48
+in_progress_with_session = 24
+in_progress_without_session = 72
+
+[entries.core]
+# PrintMDCore: Markdown building, PDF conversion, image extraction, file output.
+kind = "product"
+globs = ["Sources/PrintMDCore/**"]
+depends_on = []
+maturity = "development"
+kept_data = false
+retired = false
+
+[entries.driver]
+# PrintMDDriver: the print driver system extension.
+kind = "product"
+globs = ["Sources/PrintMDDriver/**"]
+depends_on = ["core"]
+maturity = "development"
+kept_data = false
+retired = false
+
+[entries.app]
+# PrintMDApp: the macOS app entry point.
+kind = "product"
+globs = ["Sources/PrintMDApp/**"]
+depends_on = ["core", "driver"]
+maturity = "development"
+kept_data = false
+retired = false
+
+[entries.tests]
+# Unit and integration test targets.
+kind = "product"
+globs = ["Tests/**"]
+depends_on = ["core", "app"]
+maturity = "development"
+kept_data = false
+retired = false
